@@ -1,0 +1,254 @@
+/* ===== GLOBAL ===== */
+:root{
+  --panel-bg: #ffffff;
+  --accent-1: #667eea;
+  --accent-2: #764ba2;
+  --sidebar-w: 200px;
+  --board-size: 720px; /* ajustable */
+  --token-size: 64px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,#f6f7fb,#eef2f7);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+header{
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  color:white;
+  padding:18px 16px;
+  text-align:center;
+  box-shadow:0 6px 20px rgba(99,102,241,0.12);
+}
+header h1{margin:0;font-size:1.9rem;letter-spacing:0.4px}
+header p{margin:6px 0 0;font-size:0.95rem;opacity:0.95}
+
+/* ===== LAYOUT ===== */
+main{padding:26px 28px 60px}
+.layout{
+  display:flex;
+  gap:28px;
+  justify-content:center;
+  align-items:flex-start;
+  padding-top:12px;
+}
+
+/* ===== SIDEBAR: fichas organizadas ===== */
+.sidebar{
+  width:var(--sidebar-w);
+  background:var(--panel-bg);
+  border-radius:14px;
+  box-shadow:0 8px 24px rgba(20,20,40,0.06);
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+
+.sidebar h2{margin:0;font-size:1.05rem;color:#333}
+.tokens-area{
+  width:100%;
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:10px;
+  padding:6px;
+  justify-items:center;
+  align-items:center;
+  background: linear-gradient(180deg,#fbfbfd,#f7f7fd);
+  border-radius:10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+/* tokens in sidebar: not positioned */
+.tokens-area .token{
+  width:var(--token-size);
+  height:var(--token-size);
+  cursor:grab;
+  user-select:none;
+  transition: transform .12s ease;
+}
+.tokens-area .token:active{cursor:grabbing}
+.tokens-area .token:hover{transform:scale(1.06)}
+
+/* reset button */
+#resetTokens{
+  margin-top:6px;
+  width:100%;
+  padding:8px;
+  border-radius:9px;
+  border:none;
+  background:linear-gradient(90deg,var(--accent-2),var(--accent-1));
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(102,126,234,0.16);
+}
+#resetTokens:hover{transform:translateY(-1px);}
+
+/* ===== BOARD SECTION ===== */
+.board-section{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+}
+
+/* board container: holds tablero image and wheel on top */
+.board-container{
+  position:relative;
+  width:var(--board-size);
+  height:var(--board-size);
+  border-radius:18px;
+  overflow:visible;
+  background:transparent;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 14px 40px rgba(17,24,39,0.06);
+}
+
+/* Tablero: make sure it fits fully and keeps aspect-ratio */
+#board{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  border-radius:14px;
+  user-select:none;
+  pointer-events:none; /* board image not interactive */
+}
+
+/* wheel container centered and absolutely positioned */
+.wheel-container{
+  position:absolute;
+  width:260px;
+  height:260px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:60;
+  pointer-events:auto;
+}
+
+/* wheel image: keep original aspect ratio, don't stretch, transform-origin center */
+#wheel{
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:220px;
+  object-fit:contain;
+  display:block;
+  transform-origin:center center;
+  will-change:transform;
+  transition:box-shadow .25s ease;
+  user-select:none;
+}
+
+/* Spin button under wheel */
+#spin{
+  margin-top:10px;
+  padding:10px 18px;
+  border-radius:10px;
+  border:none;
+  background:linear-gradient(90deg,#ff6b6b,#f06595);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(240,90,110,0.18);
+}
+#spin:disabled{opacity:.5;cursor:not-allowed}
+
+/* RESULT box */
+#result{
+  width:calc(var(--board-size) * 0.8);
+  max-width:760px;
+  background:var(--panel-bg);
+  border-radius:12px;
+  padding:12px 18px;
+  text-align:center;
+  box-shadow:0 8px 30px rgba(20,20,40,0.06);
+  transition:background .3s ease, transform .18s ease;
+}
+#result h2{margin:0;font-size:0.95rem;color:#555}
+#result p{margin:6px 0 0;font-size:1.2rem;font-weight:700}
+
+/* ===== PLACED TOKENS (tokens dropped on board) ===== */
+.placed-token{
+  width:var(--token-size);
+  height:var(--token-size);
+  position:absolute;
+  z-index:70;
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s;
+}
+.placed-token:hover{transform:scale(1.08); box-shadow:0 8px 22px rgba(0,0,0,0.18)}
+
+/* small hint overlay at bottom of board */
+.board-hint{
+  position:absolute;
+  bottom:8px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(255,255,255,0.9);
+  padding:6px 10px;
+  border-radius:10px;
+  font-size:0.85rem;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  z-index:40;
+}
+
+/* ===== CHARACTER DISPLAY OVERLAY ===== */
+#character-display{
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%) scale(.9);
+  z-index:120;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .25s ease, transform .45s cubic-bezier(.2,.9,.22,1);
+}
+#character-display.active{
+  pointer-events:auto;
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+#character-display .frame{
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.98));
+  padding:18px;
+  border-radius:16px;
+  box-shadow:0 20px 60px rgba(10,10,20,0.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#character-img{
+  width:460px;
+  max-width: calc(100vw - 60px);
+  height:auto;
+  display:block;
+  filter: drop-shadow(0 26px 40px rgba(0,0,0,0.28));
+  border-radius:10px;
+}
+
+/* small responsive tweaks */
+@media (max-width:1100px){
+  :root{ --board-size:580px; }
+  #character-img{ width:360px; }
+}
+@media (max-width:900px){
+  .layout{flex-direction:column;align-items:center}
+  .sidebar{order:2;width:90%;max-width:420px}
+  .board-section{order:1}
+  :root{ --board-size:520px; }
+}

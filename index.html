@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego de Arte y Muralismo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Juego de Arte y Muralismo</h1>
+    <p>Gira la ruleta, mueve las fichas y aprende sobre arte urbano</p>
+  </header>
+
+  <main>
+    <div class="layout">
+      <!-- Sidebar con fichas -->
+      <aside class="sidebar">
+        <h2>Fichas</h2>
+        <div class="tokens-area">
+          <img src="img/ficha1.png" alt="Ficha 1" class="token" />
+          <img src="img/ficha2.png" alt="Ficha 2" class="token" />
+          <img src="img/ficha3.png" alt="Ficha 3" class="token" />
+          <img src="img/ficha4.png" alt="Ficha 4" class="token" />
+        </div>
+        <button id="resetTokens">Recolocar Fichas</button>
+      </aside>
+
+      <!-- Sección principal -->
+      <section class="board-section">
+        <div class="board-container">
+          <img id="board" src="img/tablero.png" alt="Tablero" />
+          <div class="wheel-container">
+            <img id="wheel" src="img/ruleta.png" alt="Ruleta" />
+            <button id="spin">🎨 Girar Ruleta</button>
+          </div>
+          <div class="board-hint">Arrastra tus fichas al tablero</div>
+        </div>
+        <div id="result">
+          <h2>Color Seleccionado:</h2>
+          <p id="colorName">---</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Overlay del personaje -->
+  <div id="character-display">
+    <div class="frame">
+      <img id="character-img" src="" alt="Personaje" />
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
